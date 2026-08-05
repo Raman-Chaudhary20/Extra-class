@@ -25,4 +25,4 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy to Render
-        run: curl -X POST "https://api.render.com/deploy/srv-d9phm2710e5c73den6ug?key=QijoaVRm750"
+        run: curl -X POST "https://api.render.com/deploy/srv-d9pic89t0dsc73dnpmfg?key=8oCPILcFTag"
