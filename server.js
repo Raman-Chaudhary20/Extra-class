@@ -5,6 +5,7 @@ import morgan from "morgan";
 import Redis from "ioredis";
 import { User } from "./models/user.model.js";
 import rateLimit from "express-rate-limit";
+import cors from "cors";
 
 const connectToDb = async () => {
   try {
@@ -27,6 +28,13 @@ const app = express();
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.static("public"));
+app.use(
+  cors({
+    origin: "https://extra-class.onrender.com/",
+    secure: false,
+    credentials: true,
+  }),
+);
 
 const globalLimiter = rateLimit({
   windowMs: 1 * 60 * 1000,
